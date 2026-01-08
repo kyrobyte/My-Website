@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated background to Dirty White/Beige */
+  --background: #f0f0e8;
+  /* ALL text now Coffee Green in light mode */
+  --foreground: #4b5320;
+  --card: #f0f0e8;
+  --card-foreground: #4b5320;
+  --popover: #f0f0e8;
+  --popover-foreground: #4b5320;
+  /* Updated primary to Army Green */
+  --primary: #4b5320;
+  --primary-foreground: #f0f0e8;
+  --secondary: #e8e8dc;
+  --secondary-foreground: #4b5320;
+  --muted: #e8e8dc;
+  /* Muted foreground also Coffee Green */
+  --muted-foreground: #4b5320;
+  /* Accent is also Coffee Green in light mode - no red */
+  --accent: #4b5320;
+  --accent-foreground: #f0f0e8;
+  --destructive: #800000;
+  --destructive-foreground: #f0f0e8;
+  --border: rgba(75, 83, 32, 0.15);
+  --input: rgba(75, 83, 32, 0.15);
+  --ring: #4b5320;
+  --radius: 1rem;
+  --glass-bg: rgba(240, 240, 232, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  /* Grid lines now Faint Green */
+  --grid-color: rgba(75, 83, 32, 0.12);
+  --spotlight-color: rgba(75, 83, 32, 0.05);
+  /* Name glow color is Coffee Green in light mode */
+  --name-glow-color: rgba(75, 83, 32, 0.3);
+  /* God ray glow now subtle warm gold, 50% less intense */
+  --name-glow: rgba(255, 248, 220, 0.4);
+  /* Photo modal glow is Coffee Green in light mode */
+  --photo-modal-glow: rgba(75, 83, 32, 0.4);
+  --glow-base: 75, 83, 32;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #0a0a0a;
+  /* ALL text now Luminous Pastel Maroon in dark mode */
+  --foreground: #ff8080;
+  --card: #0a0a0a;
+  --card-foreground: #ff8080;
+  --popover: #0a0a0a;
+  --popover-foreground: #ff8080;
+  /* Primary also Pastel Maroon for consistency */
+  --primary: #ff8080;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ff8080;
+  --muted: #1a1a1a;
+  /* Muted foreground also Pastel Maroon */
+  --muted-foreground: #ff8080;
+  /* Accent brighter for dark mode readability */
+  --accent: #ff6060;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ff6060;
+  --destructive-foreground: #0a0a0a;
+  --border: rgba(255, 128, 128, 0.15);
+  --input: rgba(255, 128, 128, 0.15);
+  --ring: #ff8080;
+  --glass-bg: rgba(10, 10, 10, 0.8);
+  --glass-border: rgba(255, 128, 128, 0.15);
+  --glass-shadow: rgba(0, 0, 0, 0.5);
+  /* Grid lines now Faint Maroon */
+  --grid-color: rgba(255, 128, 128, 0.08);
+  --spotlight-color: rgba(255, 96, 96, 0.1);
+  /* Name glow color is Luminous Maroon in dark mode */
+  --name-glow-color: rgba(255, 128, 128, 0.3);
+  /* God ray glow for dark mode, also reduced intensity */
+  --name-glow: rgba(255, 96, 96, 0.15);
+  /* Photo modal glow is Maroon in dark mode */
+  --photo-modal-glow: rgba(255, 128, 128, 0.4);
+  --glow-base: 255, 128, 128;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: "Ubuntu Sans Mono", "Ubuntu Mono", monospace;
+  --font-mono: "Ubuntu Sans Mono", "Ubuntu Mono", monospace;
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --font-display: "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-glass-shadow: var(--glass-shadow);
+  --color-grid: var(--grid-color);
+  --color-spotlight: var(--spotlight-color);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Expanded global transition to include all color-related properties */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, color, border-color, fill, stroke, box-shadow;
+    transition-duration: 700ms;
+    transition-timing-function: ease-in-out;
+  }
+  /* "Nuclear" Option: Force custom cursor everywhere */
+  * {
+    cursor: none !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    user-select: none; /* Disable text selection globally */
+  }
+}
+
+/* Block cursor blink animation */
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+    text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 30px var(--accent), 0 0 60px var(--accent);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+  color: var(--accent);
+}
+
+/* Tech pill glow animation for footer */
+@keyframes border-glow {
+  0%,
+  100% {
+    border-color: rgba(75, 83, 32, 0.3);
+    box-shadow: 0 0 0 rgba(75, 83, 32, 0);
+  }
+  50% {
+    border-color: rgba(75, 83, 32, 0.6);
+    box-shadow: 0 0 12px rgba(75, 83, 32, 0.3);
+  }
+}
+
+.dark .tech-pill-glow:hover {
+  animation: border-glow-dark 1.5s ease-in-out infinite;
+}
+
+@keyframes border-glow-dark {
+  0%,
+  100% {
+    border-color: rgba(255, 128, 128, 0.3);
+    box-shadow: 0 0 0 rgba(255, 128, 128, 0);
+  }
+  50% {
+    border-color: rgba(255, 128, 128, 0.6);
+    box-shadow: 0 0 12px rgba(255, 128, 128, 0.3);
+  }
+}
+
+/* Prevent text selection during drag/resize */
+.dragging-active,
+.dragging-active * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Override cursor for ALL interactive types - TITANIUM FIX */
+html, body, *, button, a, input, [role="button"], .theme-toggle, svg, path {
+  cursor: none !important;
+}
+
+/* Force Custom Cursor Visibility */
+.custom-cursor {
+  pointer-events: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Perfect CSS Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } 
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  display: inline-block;
+  white-space: nowrap;
+}
